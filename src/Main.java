@@ -8,7 +8,6 @@ public class Main {
 
         Line line1 = new Line(2, 3, 6, 6);
         Line line2 = new Line(1, 1, 4, 5);
-
         System.out.println(
                 "Length of Line 1: " + line1.calculateLength()
         );
@@ -17,10 +16,16 @@ public class Main {
                 "Length of Line 2: " + line2.calculateLength()
         );
 
-        if (line1.equals(line2)) {
+        int comparisonResult = line1.compareTo(line2);
+
+        if (comparisonResult == 0) {
             System.out.println("Both lines are equal.");
+        } else if (comparisonResult > 0) {
+            System.out.println("Line 1 is greater than Line 2.");
         } else {
-            System.out.println("Both lines are not equal.");
+            System.out.println("Line 1 is less than Line 2.");
         }
+        System.out.println("Thank You");
     }
+
 }

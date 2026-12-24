@@ -1,4 +1,5 @@
-public class Line {
+
+public class Line implements Comparable<Line> {
 
     private double x1;
     private double y1;
@@ -40,5 +41,14 @@ public class Line {
                 this.calculateLength(),
                 other.calculateLength()
         ) == 0;
+    }
+
+    @Override
+    public int compareTo(Line other) {
+
+        return Double.compare(
+                this.calculateLength(),
+                other.calculateLength()
+        );
     }
 }
