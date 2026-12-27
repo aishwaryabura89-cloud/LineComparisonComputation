@@ -1,22 +1,18 @@
 
 public class Line implements Comparable<Line> {
 
-    private double x1;
-    private double y1;
-    private double x2;
-    private double y2;
+    private Point startPoint;
+    private Point endPoint;
 
-    public Line(double x1, double y1, double x2, double y2) {
-        this.x1 = x1;
-        this.y1 = y1;
-        this.x2 = x2;
-        this.y2 = y2;
+    public Line(Point startPoint, Point endPoint) {
+        this.startPoint = startPoint;
+        this.endPoint = endPoint;
     }
 
     public double calculateLength() {
 
-        double xDifference = x2 - x1;
-        double yDifference = y2 - y1;
+        double xDifference = endPoint.getX() - startPoint.getX();
+        double yDifference = endPoint.getY() - startPoint.getY();
 
         return Math.sqrt(
                 Math.pow(xDifference, 2) +
@@ -51,6 +47,7 @@ public class Line implements Comparable<Line> {
                 other.calculateLength()
         );
     }
+
     @Override
     public int hashCode() {
         return Double.hashCode(calculateLength());

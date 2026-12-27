@@ -7,8 +7,14 @@ public class Main {
                 "Welcome to Line Comparison Computation Program"
         );
 
-        Line line1 = new Line(2, 3, 6, 6);
-        Line line2 = new Line(1, 1, 4, 5);
+        Point point1 = new Point(2, 3);
+        Point point2 = new Point(6, 6);
+
+        Point point3 = new Point(1, 1);
+        Point point4 = new Point(4, 5);
+
+        Line line1 = new Line(point1, point2);
+        Line line2 = new Line(point3, point4);
 
         System.out.println(
                 "Length of Line 1: " + line1.calculateLength()
@@ -18,14 +24,12 @@ public class Main {
                 "Length of Line 2: " + line2.calculateLength()
         );
 
-        // UC2: Check equality using equals()
         if (line1.equals(line2)) {
             System.out.println("Both lines have equal lengths.");
         } else {
             System.out.println("Both lines have different lengths.");
         }
 
-        // UC3: Compare lines using compareTo()
         int comparisonResult = line1.compareTo(line2);
 
         if (comparisonResult == 0) {
