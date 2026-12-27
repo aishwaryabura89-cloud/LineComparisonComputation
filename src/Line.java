@@ -51,4 +51,8 @@ public class Line implements Comparable<Line> {
                 other.calculateLength()
         );
     }
+    @Override
+    public int hashCode() {
+        return Double.hashCode(calculateLength());
+    }
 }
